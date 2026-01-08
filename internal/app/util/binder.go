@@ -5,12 +5,14 @@ import (
 	"fmt"
 	"mime"
 	"net/http"
+	"strings"
 )
 
 type BindData = map[string]string
 
 func Bind(r *http.Request) (BindData, error) {
 	bindData := BindData{}
+	bindPathParams(r, bindData)
 	bindQueryParams(r, bindData)
 
 	ct := r.Header.Get("Content-Type")
@@ -41,6 +43,18 @@ func Bind(r *http.Request) (BindData, error) {
 	}
 
 	return bindData, nil
+}
+
+func bindPathParams(r *http.Request, bindData BindData) {
+	prefix := "path_"
+	vals := strings.Split(r.URL.Path, "/")
+	for i, v := range vals {
+		if v == "" {
+			continue
+		}
+		k := fmt.Sprintf("%s%d", prefix, i)
+		bindData[k] = v
+	}
 }
 
 func bindQueryParams(r *http.Request, bindData BindData) {

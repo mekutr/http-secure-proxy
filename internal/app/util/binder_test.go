@@ -13,9 +13,17 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestBindPathParams(t *testing.T) {
+	r := httptest.NewRequest(http.MethodGet, "/path1/path2///path3//path4", nil)
+
+	bindData, err := Bind(r)
+
+	assert.Nil(t, err)
+	assert.Equal(t, 4, len(bindData))
+}
+
 func TestBindQueryParams(t *testing.T) {
 	r := httptest.NewRequest(http.MethodGet, "/?a=1&b=2", nil)
-	r.Header.Set("Content-Type", "application/json")
 
 	bindData, err := Bind(r)
 
