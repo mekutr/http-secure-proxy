@@ -22,7 +22,10 @@ func (p *Proxy) ListenAndServe() {
 		Handler: mux,
 	}
 
-	log.Info().Msgf("Starting server on port: %s for target: %s", p.Port, p.TargetUrl.String())
+	log.Info().
+		Str("Listening on port", p.Port).
+		Str("Target URL", p.TargetUrl.String()).
+		Msg("Starting proxy")
 
 	err := server.ListenAndServe()
 	if err != nil {
@@ -31,7 +34,7 @@ func (p *Proxy) ListenAndServe() {
 }
 
 func (p *Proxy) detectAttackAndServe(w http.ResponseWriter, r *http.Request) {
-	log.Info().Msgf("Detecting any possible attack and proxying request to %s", p.TargetUrl.String())
+	log.Info().Msg("Detecting any possible attack and proxying request")
 	p.ReverseProxy.ServeHTTP(w, r)
 }
 
