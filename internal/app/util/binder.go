@@ -6,6 +6,8 @@ import (
 	"mime"
 	"net/http"
 	"strings"
+
+	"github.com/mekutr/http-secure-proxy/internal/app/util/request"
 )
 
 type BindData = map[string]string
@@ -18,7 +20,7 @@ func Bind(r *http.Request) (BindData, error) {
 	ct := r.Header.Get("Content-Type")
 	mediaType, _, _ := mime.ParseMediaType(ct)
 
-	body, err := readRequestBody(r)
+	body, err := request.ReadBody(r)
 	if err != nil {
 		return nil, err
 	}
@@ -28,13 +30,13 @@ func Bind(r *http.Request) (BindData, error) {
 		if err != nil {
 			return nil, err
 		}
-		restoreRequestBody(r, body)
+		request.RestoreBody(r, body)
 	} else if mediaType == "multipart/form-data" {
 		err = bindMultiPartForm(r, bindData)
 		if err != nil {
 			return nil, err
 		}
-		restoreRequestBody(r, body)
+		request.RestoreBody(r, body)
 	} else if mediaType == "application/json" {
 		err = bindJSON(body, bindData)
 		if err != nil {

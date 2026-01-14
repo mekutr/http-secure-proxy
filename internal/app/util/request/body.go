@@ -1,4 +1,4 @@
-package util
+package request
 
 import (
 	"bytes"
@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func readRequestBody(r *http.Request) ([]byte, error) {
+func ReadBody(r *http.Request) ([]byte, error) {
 	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		return nil, err
@@ -14,11 +14,11 @@ func readRequestBody(r *http.Request) ([]byte, error) {
 
 	r.Body.Close()
 
-	restoreRequestBody(r, body)
+	RestoreBody(r, body)
 
 	return body, nil
 }
 
-func restoreRequestBody(r *http.Request, body []byte) {
+func RestoreBody(r *http.Request, body []byte) {
 	r.Body = io.NopCloser(bytes.NewReader(body))
 }

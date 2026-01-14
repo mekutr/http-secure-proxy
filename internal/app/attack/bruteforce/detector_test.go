@@ -8,10 +8,10 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestDetectHighIpCount(t *testing.T) {
+func TestDetectHighIpToken(t *testing.T) {
 	detector := New()
 
-	delta := defaultMaxIpUserCount
+	delta := defaultMaxIpTokenCount
 	var wg sync.WaitGroup
 	wg.Add(delta)
 
@@ -26,17 +26,17 @@ func TestDetectHighIpCount(t *testing.T) {
 
 	actual := detector.Detect("10.0.0.11", "test")
 	expected := []string{
-		"high ip-user count",
+		"high ip-token count",
 	}
 
 	assert.Equal(t, expected, actual)
 }
 
-func TestDetectHighUserCount(t *testing.T) {
+func TestDetectHighTokenCount(t *testing.T) {
 
 	detector := New()
 
-	delta := defaultMaxUserCount
+	delta := defaultMaxTokenOnlyCount
 	var wg sync.WaitGroup
 	wg.Add(delta)
 
@@ -52,7 +52,7 @@ func TestDetectHighUserCount(t *testing.T) {
 
 	actual := detector.Detect("10.0.0.222", "test")
 	expected := []string{
-		"high user count",
+		"high token count",
 	}
 
 	assert.Equal(t, expected, actual)
