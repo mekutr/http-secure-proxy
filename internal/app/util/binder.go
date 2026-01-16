@@ -17,6 +17,11 @@ func Bind(r *http.Request) (BindData, error) {
 	bindPathParams(r, bindData)
 	bindQueryParams(r, bindData)
 
+	// return early if the body section is not detected
+	if r.Body == nil {
+		return nil, nil
+	}
+
 	ct := r.Header.Get("Content-Type")
 	mediaType, _, _ := mime.ParseMediaType(ct)
 

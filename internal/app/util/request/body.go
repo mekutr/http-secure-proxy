@@ -7,6 +7,10 @@ import (
 )
 
 func ReadBody(r *http.Request) ([]byte, error) {
+	if r.Body == nil {
+		return nil, nil
+	}
+
 	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		return nil, err
@@ -20,5 +24,8 @@ func ReadBody(r *http.Request) ([]byte, error) {
 }
 
 func RestoreBody(r *http.Request, body []byte) {
+	if body == nil {
+		return
+	}
 	r.Body = io.NopCloser(bytes.NewReader(body))
 }

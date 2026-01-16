@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"net/http/httputil"
 	"net/url"
+	"strings"
 
 	"github.com/mekutr/http-secure-proxy/internal/app/attack/bruteforce"
 	"github.com/mekutr/http-secure-proxy/internal/app/attack/fileinclusion"
@@ -34,11 +35,14 @@ func (p *Proxy) ListenAndServe() {
 
 	err := server.ListenAndServe()
 	if err != nil {
-		log.Panic().Err(err)
+		log.Panic().
+			Err(err).
+			Msg("Error starting proxy")
 	}
 }
 
 func SetupProxy(port string, target string) *Proxy {
+	target = strings.TrimRight(target, "/")
 	targetUrl, err := url.Parse(target)
 	if err != nil {
 		log.Panic().Err(err)
@@ -56,7 +60,11 @@ func setupReverseProxy(target *url.URL) *httputil.ReverseProxy {
 	return &httputil.ReverseProxy{
 		Director: func(req *http.Request) {
 			director(req)
-			req.URL = target
+			req.URL = &url.URL{
+				Scheme: target.Scheme,
+				Host:   target.Host,
+				Path:   req.URL.Path,
+			}
 		},
 
 		ModifyResponse: func(res *http.Response) error {
