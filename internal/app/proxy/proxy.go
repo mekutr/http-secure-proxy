@@ -105,7 +105,7 @@ func director(req *http.Request) {
 			log.Warn().
 				Str("Addr", addr).
 				Str("Reason", reason).
-				Msg("File inclusion attach detected")
+				Msg("File inclusion attack detected")
 		}
 	}
 
@@ -122,7 +122,7 @@ func director(req *http.Request) {
 				Str("Addr", addr).
 				Str("Pattern", reason.Pattern).
 				Str("Description", reason.Description).
-				Msg("SQL injection attach detected")
+				Msg("SQL injection attack detected")
 		}
 	}
 }
